@@ -1,0 +1,41 @@
+
+# Archivos temporales de Windows
+Thumbs.db
+Desktop.ini
+
+# Configuracion local de VS Code
+.vscode/
+
+# Archivos temporales y respaldos
+*.tmp
+*.bak
+*.log
+*.swp
+~$*
+
+# Credenciales y variables de entorno
+.env
+.env.*
+secrets.json
+credentials.json
+
+# Archivos locales de SQL Server
+*.mdf
+*.ldf
+*.ndf
+
+# Archivos temporales de Power BI
+*.pbit.tmp
+*.pbix.tmp
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Archivos comprimidos
+*.zip
+*.rar
