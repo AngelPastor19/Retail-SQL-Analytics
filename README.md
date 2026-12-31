@@ -7,6 +7,34 @@
 ![T-SQL](https://img.shields.io/badge/T--SQL-1E293B?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)
 
+## ¿Cuánto gasta un cliente por compra?
+
+En la [captura del panel](powerbi/dashboard.png), el ticket promedio es **S/ 3 704,18**. La tienda simulada registra S/ 37 041 820 en ingresos. El resultado cambia según qué se cuente en el denominador.
+
+| Si divido los ingresos entre… | Obtengo | Qué mide |
+|---|---:|---|
+| 10 000 ventas distintas | S/ 3 704,18 | Importe por compra |
+| 25 000 líneas de detalle | S/ 1 481,67 | Importe por línea |
+
+Usar el segundo valor como ticket promedio lo subestimaría en **60 %**. Una compra con cuatro productos aporta cuatro líneas, pero cuenta como una sola venta.
+
+<details>
+<summary>Comprobar ambos promedios en SQL Server</summary>
+
+Ejecuta esta consulta en RetailAnalyticsDB después de crear la [vista de ventas](sql/14_vistas.sql). Los importes pueden variar al regenerar los datos sintéticos.
+
+    SELECT COUNT(DISTINCT IdVenta) AS Ventas,
+           COUNT(*) AS Lineas,
+           CAST(SUM(Ingresos) / NULLIF(COUNT(DISTINCT IdVenta), 0) AS decimal(18,2)) AS TicketPromedio,
+           CAST(SUM(Ingresos) / NULLIF(COUNT(*), 0) AS decimal(18,2)) AS ImportePorLinea
+    FROM dbo.vw_VentasCompletas;
+
+[Indicadores en SQL](sql/18_kpis_comerciales.sql) · [Medidas en Power BI](powerbi/medidas_dax.md)
+
+</details>
+
+**Límite del análisis.** El generador fija el costo en el 70 % del precio. El ranking de utilidad refleja qué productos generan más ingresos. Para comparar márgenes entre productos necesitaría costos que varíen de forma independiente.
+
 ## Descripción del proyecto
 
 Retail SQL Analytics es un proyecto de análisis de datos y Business Intelligence que simula las operaciones comerciales de una empresa peruana del sector retail.
